@@ -1,70 +1,223 @@
-# Getting Started with Create React App
+# Blogs
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A simple blogging platform built with React that allows users to create, edit, delete, and view blog posts. The application uses **JSON Server** as a mock REST API and **Axios** for handling API requests.
 
-## Available Scripts
+## 🚀 Features
 
-In the project directory, you can run:
+- View all blog posts
+- Create new blog posts
+- Edit existing posts
+- Delete blog posts
+- Individual blog pages
+- Responsive user interface
+- Client-side routing with React Router
+- Mock backend using JSON Server
 
-### `npm start`
+## 🛠️ Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### Frontend
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- React
+- React Router DOM
+- Axios
+- CSS
 
-### `npm test`
+### Backend
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- JSON Server
 
-### `npm run build`
+## 📁 Project Structure
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```text
+blogs/
+│
+├── data/
+│   └── db.json              # Mock database
+│
+├── public/
+│
+├── src/
+│   ├── api/
+│   │   └── posts.js         # Axios configuration
+│   │
+│   ├── About.js
+│   ├── App.js
+│   ├── Edit.js
+│   ├── Feed.js
+│   ├── Footer.js
+│   ├── Header.js
+│   ├── Home.js
+│   ├── Missing.js
+│   ├── Navbar.js
+│   ├── NewPost.js
+│   ├── Post.js
+│   ├── PostPage.js
+│   ├── index.js
+│   └── index.css
+│
+├── package.json
+└── README.md
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## ⚙️ Prerequisites
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Before running the project, ensure you have installed:
 
-### `npm run eject`
+- Node.js (v18+ recommended)
+- npm
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Check versions:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+node -v
+npm -v
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 📥 Installation
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Clone the repository:
 
-## Learn More
+```bash
+git clone https://github.com/prinkaldoshi27/blogs.git
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Navigate to the project directory:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+cd blogs
+```
 
-### Code Splitting
+Install dependencies:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```bash
+npm install
+```
 
-### Analyzing the Bundle Size
+Install JSON Server:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```bash
+npm install --save-dev json-server
+```
 
-### Making a Progressive Web App
+## 🔧 API Configuration
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+The application communicates with the backend through Axios.
 
-### Advanced Configuration
+```javascript
+export default axios.create({
+  baseURL: "http://localhost:3500"
+});
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Ensure the JSON Server runs on port **3500**.
 
-### Deployment
+## ▶️ Running the Backend
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Open a terminal and start the JSON Server:
 
-### `npm run build` fails to minify
+```bash
+npx json-server --watch data/db.json --port 3500
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+You should see:
+
+```text
+JSON Server started on PORT : 3500
+```
+
+The API will be available at:
+
+```text
+http://localhost:3500
+```
+
+Depending on your database structure, blog posts may be accessible at:
+
+```text
+http://localhost:3500/posts
+```
+
+## ▶️ Running the Frontend
+
+Open a second terminal and run:
+
+```bash
+npm start
+```
+
+The React application will start on:
+
+```text
+http://localhost:3000
+```
+
+## 🏃 Running the Complete Application
+
+### Terminal 1
+
+Start the backend:
+
+```bash
+npx json-server --watch data/db.json --port 3500
+```
+
+### Terminal 2
+
+Start the frontend:
+
+```bash
+npm start
+```
+
+### Application URLs
+
+Frontend:
+
+```text
+http://localhost:3000
+```
+
+Backend API:
+
+```text
+http://localhost:3500
+```
+
+## 📦 Build for Production
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+The optimized build files will be generated in the `build` folder.
+
+## 🎯 Available Scripts
+
+### Start React App
+
+```bash
+npm start
+```
+
+### Run Tests
+
+```bash
+npm test
+```
+
+### Build Application
+
+```bash
+npm run build
+```
+
+### Eject Configuration
+
+```bash
+npm run eject
+```
+
+<img width="1918" height="935" alt="image" src="https://github.com/user-attachments/assets/9e410b0f-7088-478f-8cb5-44617d85dfcb" />
+<img width="1918" height="936" alt="image" src="https://github.com/user-attachments/assets/8141f528-0613-493f-8ea4-d65641c0f72a" />
